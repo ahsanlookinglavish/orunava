@@ -30,6 +30,11 @@
  */
 
 @theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", "Iowan Old Style", Georgia, serif;
+  --color-pearl: var(--pearl);
+  --color-ice: var(--ice);
+  --color-lavender: var(--lavender);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,25 +79,25 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --background: oklch(0.985 0.006 275);
+  --foreground: oklch(0.27 0.16 267);
+  --card: oklch(0.992 0.004 275);
+  --card-foreground: oklch(0.27 0.16 267);
+  --popover: oklch(0.992 0.004 275);
+  --popover-foreground: oklch(0.27 0.16 267);
+  --primary: oklch(0.27 0.16 267);
+  --primary-foreground: oklch(0.985 0.006 275);
+  --secondary: oklch(0.955 0.02 262);
+  --secondary-foreground: oklch(0.27 0.16 267);
+  --muted: oklch(0.96 0.014 275);
+  --muted-foreground: oklch(0.5 0.09 268);
+  --accent: oklch(0.93 0.035 290);
+  --accent-foreground: oklch(0.27 0.16 267);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.91 0.03 272);
+  --input: oklch(0.91 0.03 272);
+  --ring: oklch(0.62 0.13 266);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -106,6 +111,24 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* ORUNAVA material palette */
+  --pearl: oklch(0.992 0.004 275);
+  --ice: oklch(0.88 0.06 252);
+  --lavender: oklch(0.87 0.07 295);
+  --glass-fill: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0.62),
+    oklch(1 0 0 / 0.26) 46%,
+    oklch(1 0 0 / 0.46)
+  );
+  --glass-edge: oklch(1 0 0 / 0.68);
+  --shadow-glass:
+    inset 0 1px 0 0 oklch(1 0 0 / 0.92),
+    inset 0 -12px 22px -16px color-mix(in oklab, var(--ice) 85%, transparent),
+    0 22px 52px -24px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 2px 6px -2px color-mix(in oklab, var(--primary) 12%, transparent);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
@@ -152,5 +175,195 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--lavender) 70%, transparent);
+  }
+}
+
+/* ---------- Motion ---------- */
+@theme {
+  --animate-logo-form: logo-form 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  --animate-rise-in: rise-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  --animate-nav-in: nav-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  --animate-menu-in: menu-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-orb-float: orb-float 14s ease-in-out infinite alternate;
+  --animate-lens-morph: lens-morph 38s ease-in-out infinite alternate;
+
+  @keyframes logo-form {
+    0% {
+      opacity: 0;
+      filter: blur(28px);
+      transform: scale(1.08);
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.9rem);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+  /* Transform only: an opacity animation on the header would stop the glass
+     inside it from blurring the page behind. */
+  @keyframes nav-in {
+    from {
+      transform: translateY(-160%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes orb-float {
+    from {
+      transform: translate3d(0, 0.5em, 0);
+    }
+    to {
+      transform: translate3d(0.12em, -0.5em, 0);
+    }
+  }
+  @keyframes lens-morph {
+    0% {
+      border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%;
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      border-radius: 44% 56% 38% 62% / 58% 42% 58% 42%;
+    }
+    100% {
+      border-radius: 55% 45% 62% 38% / 42% 52% 48% 58%;
+      transform: rotate(24deg) scale(1.06);
+    }
+  }
+}
+
+/* ---------- Materials ---------- */
+/* Frosted liquid-glass surface: nav bar, menus, future cards. */
+@utility glass-panel {
+  background: var(--glass-fill);
+  backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass);
+}
+
+/* The highlight that glides between navigation items. */
+@utility glass-glint {
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(1 0 0 / 0.42));
+  border: 1px solid oklch(1 0 0 / 0.85);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0),
+    inset 0 -6px 10px -6px color-mix(in oklab, var(--ice) 90%, transparent),
+    0 8px 20px -10px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+/* Glass bead. Sizes are in em: set font-size to the bead's diameter. */
+@utility glass-orb {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 31% 25%, oklch(1 0 0 / 0.98) 0 5%, oklch(1 0 0 / 0) 21%),
+    radial-gradient(circle at 68% 80%, oklch(1 0 0 / 0.6), oklch(1 0 0 / 0) 36%),
+    radial-gradient(
+      circle at 50% 50%,
+      oklch(1 0 0 / 0.08) 48%,
+      color-mix(in oklab, var(--ice) 60%, transparent) 80%,
+      color-mix(in oklab, var(--lavender) 85%, transparent) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.6),
+    inset 0 -0.1em 0.26em color-mix(in oklab, var(--primary) 20%, transparent),
+    inset 0 0.08em 0.2em oklch(1 0 0 / 0.8),
+    0 0.3em 0.6em -0.22em color-mix(in oklab, var(--primary) 34%, transparent);
+  backdrop-filter: blur(2px) saturate(150%);
+}
+
+/* Large organic sheet of glass that sits at the edges of the stage. */
+@utility glass-lens {
+  border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%;
+  background:
+    radial-gradient(circle at 28% 24%, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0) 38%),
+    radial-gradient(
+      circle at 50% 50%,
+      oklch(1 0 0 / 0) 55%,
+      color-mix(in oklab, var(--ice) 34%, transparent) 86%,
+      oklch(1 0 0 / 0.5) 100%
+    ),
+    linear-gradient(
+      140deg,
+      oklch(1 0 0 / 0.1),
+      color-mix(in oklab, var(--ice) 22%, transparent) 55%,
+      color-mix(in oklab, var(--lavender) 34%, transparent)
+    );
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.7),
+    inset 1.5rem 2rem 3.5rem -1.5rem oklch(1 0 0 / 0.85),
+    inset -2.5rem -3.5rem 6rem -1rem color-mix(in oklab, var(--primary) 16%, transparent),
+    0 3rem 6rem -3rem color-mix(in oklab, var(--primary) 34%, transparent);
+  backdrop-filter: blur(6px) saturate(140%);
+}
+
+/* Denser glass for surfaces that carry text over busy content (menus). */
+@utility glass-panel-dense {
+  background: linear-gradient(160deg, oklch(1 0 0 / 0.86), oklch(0.985 0.01 275 / 0.74));
+  backdrop-filter: blur(34px) saturate(170%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Soft light pooled behind the logo so it always reads first. */
+@utility logo-halo {
+  background: radial-gradient(
+    closest-side,
+    oklch(1 0 0 / 0.9),
+    oklch(1 0 0 / 0.5) 48%,
+    oklch(1 0 0 / 0)
+  );
+  filter: blur(12px);
+}
+
+/* Moves with the cursor. --px/--py come from usePointerParallax; --depth is px of travel. */
+@utility parallax-layer {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 10) * 1px),
+    calc(var(--py, 0) * var(--depth, 10) * 1px),
+    0
+  );
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

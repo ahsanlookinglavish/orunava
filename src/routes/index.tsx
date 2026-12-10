@@ -1,23 +1,43 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
+
+import { AmbientCanvas } from "@/components/home/AmbientCanvas";
+import { GlassOrbs } from "@/components/home/GlassOrbs";
+import { LogoStage } from "@/components/home/LogoStage";
+import { usePointerParallax } from "@/hooks/use-pointer-parallax";
+import { SITE_DESCRIPTION } from "@/lib/site";
+
+const TITLE = "ORUNAVA — A World of Possibilities";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// Layers, back to front: evolving light field, glass forms, the logo.
 function Index() {
+  const stageRef = useRef<HTMLElement>(null);
+  const pointer = usePointerParallax(stageRef);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <main
+      ref={stageRef}
+      className="relative isolate h-dvh min-h-[34rem] overflow-hidden bg-background"
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+      <AmbientCanvas pointer={pointer} />
+      <GlassOrbs />
+      <LogoStage />
+    </main>
   );
 }

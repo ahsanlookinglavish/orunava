@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Each visual layer of a page is its own component under `src/components/<page>/` (home: background canvas, glass forms, logo). Why: animations are developed layer by layer.
+- Site-wide chrome lives in `src/components/layout/` and is mounted in `__root.tsx`. Why: every future page shares it.
+- Cursor-responsive effects read `--px` / `--py` (CSS, via the `parallax-layer` utility) or the ref returned by `usePointerParallax`; never add another pointer listener. Why: one eased rAF loop for the page.
+- Glass materials are the `glass-*` utilities in `src/styles.css`; do not restyle glass inline in components. Why: one material definition keeps surfaces consistent.
+- Navigation items are declared in `src/lib/site.ts`. An item gets a destination only once its route file exists. Why: no links to pages that are not built.
+- The logo is the CDN asset pointer in `src/assets/`; never replace it with text, SVG or a redrawn version. Why: brand identity must stay original.
+- WebGL backgrounds render below screen resolution, pause for reduced motion, and sit over a CSS gradient fallback. Why: smooth performance on every device.
