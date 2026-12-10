@@ -31,10 +31,11 @@ use the editor.
 
 ## Project rules
 
-- Each visual layer of a page is its own component under `src/components/<page>/` (home: background canvas, glass forms, logo). Why: animations are developed layer by layer.
+- Each visual layer of a page is its own component under `src/components/<page>/` (home: glass canvas, orbit lines, logo). Why: animations are developed layer by layer.
 - Site-wide chrome lives in `src/components/layout/` and is mounted in `__root.tsx`. Why: every future page shares it.
 - Cursor-responsive effects read `--px` / `--py` (CSS, via the `parallax-layer` utility) or the ref returned by `usePointerParallax`; never add another pointer listener. Why: one eased rAF loop for the page.
 - Glass materials are the `glass-*` utilities in `src/styles.css`; do not restyle glass inline in components. Why: one material definition keeps surfaces consistent.
 - Navigation items are declared in `src/lib/site.ts`. An item gets a destination only once its route file exists. Why: no links to pages that are not built.
 - The logo is the CDN asset pointer in `src/assets/`; never replace it with text, SVG or a redrawn version. Why: brand identity must stay original.
-- WebGL backgrounds render below screen resolution, pause for reduced motion, and sit over a CSS gradient fallback. Why: smooth performance on every device.
+- The home background is generated glass artwork (wide and tall asset pointers) animated in a WebGL shader; glass beads are drawn in that shader so they refract it, not as DOM elements. The same artwork sits under the canvas as an `<img>` fallback. Why: real refraction, and a complete page without WebGL.
+- WebGL canvases cap device pixel ratio at 1.5 and draw a single frame for reduced motion. Why: smooth performance on every device.

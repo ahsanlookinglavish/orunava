@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
 
 import { AmbientCanvas } from "@/components/home/AmbientCanvas";
-import { GlassOrbs } from "@/components/home/GlassOrbs";
+import { OrbitLines } from "@/components/home/OrbitLines";
 import { LogoStage } from "@/components/home/LogoStage";
 import { usePointerParallax } from "@/hooks/use-pointer-parallax";
 import { SITE_DESCRIPTION } from "@/lib/site";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Layers, back to front: evolving light field, glass forms, the logo.
+// Layers, back to front: living glass field with refracting beads, orbit lines, the logo.
 function Index() {
   const stageRef = useRef<HTMLElement>(null);
   const pointer = usePointerParallax(stageRef);
@@ -36,7 +36,7 @@ function Index() {
       className="relative isolate h-dvh min-h-[34rem] overflow-hidden bg-background"
     >
       <AmbientCanvas pointer={pointer} />
-      <GlassOrbs />
+      <OrbitLines />
       <LogoStage />
     </main>
   );
